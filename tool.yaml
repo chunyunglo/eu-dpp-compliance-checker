@@ -1,0 +1,38 @@
+name: eu-dpp-compliance-checker
+title: "Digital Product Passport (DPP) Checker: EU Battery"
+description: Check battery and electronics Digital Product Passport data against a field-level checklist inspired by the EU Battery Regulation and ESPR. Get a per-field report with status, GTIN check digits and GS1 Digital Link checks.
+version: "0.1"
+upstream: none
+requirements: []
+input:
+  properties:
+    productType:
+      title: Product type
+      type: string
+      editor: select
+      enum: [battery_ev, battery_industrial, battery_lmt, electronics]
+      default: battery_ev
+      description: "Which checklist to apply: battery_ev (electric vehicle battery), battery_industrial (industrial battery above 2 kWh), battery_lmt (light means of transport battery) or electronics."
+    passport:
+      title: Passport data
+      type: object
+      editor: json
+      description: "The passport as a JSON object using the camelCase field names listed in the README, for example batteryId, manufacturerName, manufacturingDate (YYYY-MM-DD or YYYY-MM), dataCarrierUrl. A JSON string is also accepted. Maximum 1,000,000 characters."
+      prefill:
+        batteryId: "BAT-2025-000123"
+        manufacturerName: "Example Cells GmbH"
+        manufacturingDate: "2025-03-14"
+        batteryWeightKg: 410.5
+    onlyProblems:
+      title: Only return problems
+      type: boolean
+      editor: checkbox
+      default: false
+      description: "If true, fields that passed are left out and only missing or invalid fields are returned. The summary row is always returned."
+  required: [productType, passport]
+pricing:
+  event: check
+  title: Passport checked
+  usd: 0.005
+limits:
+  memoryMbytes: 256

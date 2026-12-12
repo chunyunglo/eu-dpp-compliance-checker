@@ -1,0 +1,169 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "rowType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "rowType",
+        "example": "summary"
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "status",
+        "example": "ok"
+      },
+      "productType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "productType",
+        "example": "battery_ev"
+      },
+      "passed": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "passed",
+        "example": true
+      },
+      "requiredTotal": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "requiredTotal",
+        "example": 19
+      },
+      "requiredOk": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "requiredOk",
+        "example": 19
+      },
+      "requiredMissing": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "requiredMissing",
+        "example": 0
+      },
+      "requiredInvalid": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "requiredInvalid",
+        "example": 0
+      },
+      "recommendedMissing": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "recommendedMissing",
+        "example": 0
+      },
+      "recommendedInvalid": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "recommendedInvalid",
+        "example": 0
+      },
+      "completenessPercent": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "completenessPercent",
+        "example": 100
+      },
+      "unknownFields": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "unknownFields",
+        "example": []
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Results",
+      "transformation": {
+        "fields": [
+          "rowType",
+          "status",
+          "productType",
+          "passed",
+          "requiredTotal",
+          "requiredOk",
+          "requiredMissing",
+          "requiredInvalid",
+          "recommendedMissing",
+          "recommendedInvalid",
+          "completenessPercent",
+          "unknownFields"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "rowType": {
+            "label": "rowType"
+          },
+          "status": {
+            "label": "status"
+          },
+          "productType": {
+            "label": "productType"
+          },
+          "passed": {
+            "label": "passed"
+          },
+          "requiredTotal": {
+            "label": "requiredTotal"
+          },
+          "requiredOk": {
+            "label": "requiredOk"
+          },
+          "requiredMissing": {
+            "label": "requiredMissing"
+          },
+          "requiredInvalid": {
+            "label": "requiredInvalid"
+          },
+          "recommendedMissing": {
+            "label": "recommendedMissing"
+          },
+          "recommendedInvalid": {
+            "label": "recommendedInvalid"
+          },
+          "completenessPercent": {
+            "label": "completenessPercent"
+          },
+          "unknownFields": {
+            "label": "unknownFields"
+          }
+        }
+      }
+    }
+  }
+}
