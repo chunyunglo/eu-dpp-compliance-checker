@@ -1,0 +1,121 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "rowType": {
+        "description": "rowType",
+        "example": "summary"
+      },
+      "status": {
+        "description": "status",
+        "example": "ok"
+      },
+      "productType": {
+        "description": "productType",
+        "example": "battery_ev"
+      },
+      "passed": {
+        "description": "passed",
+        "example": true
+      },
+      "requiredTotal": {
+        "description": "requiredTotal",
+        "example": 19
+      },
+      "requiredOk": {
+        "description": "requiredOk",
+        "example": 19
+      },
+      "requiredMissing": {
+        "description": "requiredMissing",
+        "example": 0
+      },
+      "requiredInvalid": {
+        "description": "requiredInvalid",
+        "example": 0
+      },
+      "recommendedMissing": {
+        "description": "recommendedMissing",
+        "example": 0
+      },
+      "recommendedInvalid": {
+        "description": "recommendedInvalid",
+        "example": 0
+      },
+      "completenessPercent": {
+        "description": "completenessPercent",
+        "example": 100
+      },
+      "unknownFields": {
+        "description": "unknownFields",
+        "example": []
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Results",
+      "transformation": {
+        "fields": [
+          "rowType",
+          "status",
+          "productType",
+          "passed",
+          "requiredTotal",
+          "requiredOk",
+          "requiredMissing",
+          "requiredInvalid",
+          "recommendedMissing",
+          "recommendedInvalid",
+          "completenessPercent",
+          "unknownFields"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "rowType": {
+            "label": "rowType"
+          },
+          "status": {
+            "label": "status"
+          },
+          "productType": {
+            "label": "productType"
+          },
+          "passed": {
+            "label": "passed"
+          },
+          "requiredTotal": {
+            "label": "requiredTotal"
+          },
+          "requiredOk": {
+            "label": "requiredOk"
+          },
+          "requiredMissing": {
+            "label": "requiredMissing"
+          },
+          "requiredInvalid": {
+            "label": "requiredInvalid"
+          },
+          "recommendedMissing": {
+            "label": "recommendedMissing"
+          },
+          "recommendedInvalid": {
+            "label": "recommendedInvalid"
+          },
+          "completenessPercent": {
+            "label": "completenessPercent"
+          },
+          "unknownFields": {
+            "label": "unknownFields"
+          }
+        }
+      }
+    }
+  }
+}
