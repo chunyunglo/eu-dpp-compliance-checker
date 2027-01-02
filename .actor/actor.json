@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "eu-dpp-compliance-checker",
+  "title": "Digital Product Passport (DPP) Checker: EU Battery",
+  "description": "Check battery and electronics Digital Product Passport data against a field-level checklist inspired by the EU Battery Regulation and ESPR. Get a per-field report with status, GTIN check digits and GS1 Digital Link checks.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 256,
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "readme": "../README.md"
+}
